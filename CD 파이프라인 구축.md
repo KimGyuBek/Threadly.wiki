@@ -89,7 +89,7 @@ concurrency:
 
 ### 3. Job 구성
 
-#### build
+#### **build**
 > 체크아웃 -> 태그 생성 -> Docker 이미지 빌드 후 Docker Hub 푸시 -> 배포 리소스 준비 후 아티팩트 업로드
 
 1). 체크아웃/BuildX 준비
@@ -155,7 +155,7 @@ concurrency:
 ```
 - 배포에 필요한 파일들을 아티팩트로 업로드
 
-####  deploy
+####  **deploy**
 > 아티팩트 다운로드 -> `.env`생성 -> 전송 -> 원격 배포
  
 1). 아티팩트 다운로드
@@ -246,23 +246,6 @@ compose_up(){
 compose_up "$NEXT"
 ```
 
-#### 로깅
-```
-[2025-09-13 22:33:42] [INFO ] ======Deploy start======
-[2025-09-13 22:33:42] [INFO ] 현재 버전: blue (8080), 배포할 버전: green (8081)
-[2025-09-13 22:33:43] [INFO ] 새로운 버전(green) 실행 중...
-[2025-09-13 22:33:43] [INFO ] docker compose up -d (green): /home/ubuntu/threadly/infra/app/docker-compose.green.yml
-[2025-09-13 22:33:55] [INFO ] Health Check 시작...
-[2025-09-13 22:33:55] [INFO ] Health Check 시작...
-[2025-09-13 22:34:55] [INFO ] 재시도..
-[2025-09-13 22:35:08] [INFO ] Health check 성공!
-[2025-09-13 22:35:08] [INFO ] Nginx 포트 전환 중...
-[2025-09-13 22:35:08] [INFO ] Nginx Reload 완료
-[2025-09-13 22:35:08] [INFO ] 기존 버전(blue) 종료 중...
-[2025-09-13 22:35:08] [WARN ] docker compose down (blue): /home/ubuntu/threadly/infra/app/docker-compose.blue.yml
-[2025-09-13 22:35:09] [WARN ] 버전: blue 종료 됨
-[2025-09-13 22:35:09] [INFO ] ======Deploy Finish======
-```
 
 3). 새로운 버전 헬스 체크
 ```shell
@@ -287,6 +270,24 @@ nginx_port_change(){
 ```
 
 5). 무중단 배포 완료
+
+#### 로깅
+```
+[2025-09-13 22:33:42] [INFO ] ======Deploy start======
+[2025-09-13 22:33:42] [INFO ] 현재 버전: blue (8080), 배포할 버전: green (8081)
+[2025-09-13 22:33:43] [INFO ] 새로운 버전(green) 실행 중...
+[2025-09-13 22:33:43] [INFO ] docker compose up -d (green): /home/ubuntu/threadly/infra/app/docker-compose.green.yml
+[2025-09-13 22:33:55] [INFO ] Health Check 시작...
+[2025-09-13 22:33:55] [INFO ] Health Check 시작...
+[2025-09-13 22:34:55] [INFO ] 재시도..
+[2025-09-13 22:35:08] [INFO ] Health check 성공!
+[2025-09-13 22:35:08] [INFO ] Nginx 포트 전환 중...
+[2025-09-13 22:35:08] [INFO ] Nginx Reload 완료
+[2025-09-13 22:35:08] [INFO ] 기존 버전(blue) 종료 중...
+[2025-09-13 22:35:08] [WARN ] docker compose down (blue): /home/ubuntu/threadly/infra/app/docker-compose.blue.yml
+[2025-09-13 22:35:09] [WARN ] 버전: blue 종료 됨
+[2025-09-13 22:35:09] [INFO ] ======Deploy Finish======
+```
 
 ### 3. `clean-old-images.sh`
 > 미사용 및 구버전 이미지 정리
