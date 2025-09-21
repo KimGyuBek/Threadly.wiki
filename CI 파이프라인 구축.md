@@ -5,6 +5,8 @@
 ## 개요
 
 > 자동화된 CI 파이프라인을 구축하여 PR 생성 시 자동으로 빌드 및 테스트를 실행해준다.
+ - threadly-service: [ci.yml](https://github.com/KimGyuBek/threadly-service/blob/master/.github/workflows/ci.yml)
+ - notification-service: [ci.yml](https://github.com/KimGyuBek/notification-service/blob/master/.github/workflows/ci.yml)
 
 ---
 
@@ -14,7 +16,7 @@
 
 ---
 
-## CI 구축방법
+## CI 파이프라인 상세
 
 ### 1. 트리거 조건
 
@@ -24,10 +26,7 @@ on:
     types: [ opened, synchronize, reopened ]
     branches: [ develop, master ]
     paths-ignore:
-      - 'README.md'
-      - 'docs/**'
-      - '.github/**'
-      - '.gitignore'
+      # 제외 항목 설정
   workflow_dispatch:
 ```
 
