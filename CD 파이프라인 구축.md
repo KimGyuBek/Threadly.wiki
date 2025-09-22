@@ -203,8 +203,10 @@ concurrency:
 
 ---
 ## 스크립트 
->  [배포 과정에서 사용되는 스크립트는 별도 wiki로 정리하였음.](배포-스크립트-가이드)
- 
-### 1. `build-deploy.sh`: 이미지 태그 생성
-### 2. `blue-green-deploy.sh`: 무중단 배포 수행
-### 3. `clean-old-images.sh`: Docker 이전 이미지 정리
+>  상세 문서: [배포 스크립트 가이드](배포-스크립트-가이드)
+
+| 스크립트                   | 역할                    |
+|------------------------|-----------------------|
+| `build-deploy.sh`      | 배포 태그 생성              |
+| `blue-green-deploy.sh` | 무중단 배포 과정 수행          |
+| `clean-old-images.sh`  | 구버전/미사용 Docker 이미지 정리 |
