@@ -2,8 +2,8 @@
 
 ## 개요
 
-> **Slack Webhook**을 활용한 완전 자동화된 알림 시스템을 구축하여 Git Action Workflow관련 **신속한 이슈 대응**을 지원한다. CI/CD
-> 워크플로우의 성공 및 실패, PR 생성 알림 기능을 제공한다.
+> - **Slack Webhook**을 활용한 완전 자동화된 알림 시스템을 구축하여 GitHub Actions Workflow관련 **신속한 이슈 대응**을 지원한다. 
+> - CI/CD 워크플로우의 성공 및 실패, PR 생성 알림 기능을 제공한다.
 
 --- 
 
@@ -23,8 +23,7 @@
 │         │                  │                  │                 │
 │         ▼                  ▼                  ▼                 │
 │  ┌────────────────────────────────────────────────────────────┐ │
-│  │              Slack Webhook API                             │ │
-│  │         SLACK_CICD_FAIL_WEBHOOK_URL                        │ │
+│  │                     Slack Webhook API                      │ │
 │  └────────────────────────────────────────────────────────────┘ │
 │                                   │                             │
 └───────────────────────────────────┼─────────────────────────────┘
@@ -35,8 +34,8 @@
                         │  #development-alerts    │
                         │                         │
                         │  - PR 생성 알림           │
-                        │  - 성공 알림              │
-                        │  - 실패 알림              │
+                        │  - CI/CD 성공 알림        │
+                        │  - CI/CD 실패 알림        │
                         └─────────────────────────┘
 ```
 
@@ -70,8 +69,7 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success'}}
 ```
 
-- `conclusion == 'success'`: **성공 시에만** 알림 발송
-- **실패/취소 시 실행 안함**: 노이즈 방지
+`conclusion == 'success'`: **성공 시에만** 알림 발송
 
 **메시지 구성 및 전송**
 
@@ -92,8 +90,8 @@ curl -X POST -H 'Content-type: application/json' \
 
 **성공 메세지:**
 
-- 동적 워크플로우명: CI/CD 등 Workflow명 구분하여 표시
-- 결과 링크: GitHub 결과 페이지로 바로 이동
+- 동적 워크플로우명: CI/CD  Workflow명 구분하여 표시
+- 결과 링크: GitHub Actions Workflow 결과 페이지로 바로 이동
  
 예시:
 ```
@@ -121,8 +119,8 @@ message="⚠️ 워크플로우 \"$WORKFLOW_NAME\" 이(가) 실패했습니다.
 🔗 <$WORKFLOW_URL|실패 내역 보러가기>"
 ```
 
-- **동적 워크플로우명**: CI/CD 등 Workflow명 구분하여 표시
-- **결과 링크**: GitHub 결과 페이지로 바로 이동
+- **동적 워크플로우명**: CI/CD Workflow명 구분하여 표시
+- **결과 링크**: GitHub Actions Workflow 결과 페이지로 바로 이동
 
 예시:
 ```
@@ -160,7 +158,7 @@ message="📌 *새 Pull Request 알림!*
 ```
 - **PR 타이틀**: PR 타이틀을 동적으로 메세지 바디에 적용
 - **PR 작성자**: PR 작성자를 동적으로 바디에 적용
-- **PR 링크**: GitHub PR 페이지로 바로 이동
+- **PR 링크**: GitHub Actions PR 페이지로 바로 이동
 
 예시:
 ```
@@ -185,7 +183,7 @@ env:
 
 **보안 특징**:
 
-- **GitHub Secrets**: 민감한 Webhook URL 암호화 저장
+- **GitHub Secrets**: 민감한 Webhook URL `Git Actions secrets`에 저장
 - **환경변수 주입**: 런타임에만 URL 노출
 - **공통 Webhook**: 모든 알림이 동일한 채널로 전송
 
