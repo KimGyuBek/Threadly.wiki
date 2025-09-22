@@ -15,7 +15,7 @@
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │  ┌──────────────┐   ┌───────────────┐   ┌────────────────┐      │
-│  │ PR Created   │   │ CI/CD Success │   │ CD/CD Failure  │      │
+│  │ PR Created   │   │ CI/CD Success │   │ CI/CD Failure  │      │
 │  ├──────────────┤   ├───────────────┤   ├────────────────┤      │
 │  │ notify-on-pr │   │ notify-on-    │   │  notify-on-    │      │
 │  │              │   │ success       │   │  failure       │      │
@@ -108,9 +108,9 @@ curl -X POST -H 'Content-type: application/json' \
 ```yaml
 jobs:
   notify:
-    if: ${{ github.event.workflow_run.conclusion == 'failure'}}
+    if: ${{ github.event.workflow_run.conclusion != 'success'}}
 ```
-- `conclusion == 'failure'`: **실패 시에만** 알림 발송
+- `conclusion != 'success'`: **성공이 아닌 경우**에만 알림 발송
 
 **실패 메시지**
 
@@ -137,10 +137,11 @@ message="⚠️ 워크플로우 \"$WORKFLOW_NAME\" 이(가) 실패했습니다.
 ```yaml
 on:
   pull_request:
-    types: [ opened, reopened ]
+    types: [ opened, reopened, synchronize ]
 ```
 - `opened`: 새로운 PR이 생성될 때 실행된다.
 - `reopened`: 닫혔던 PR이 다시 열릴 때 실행된다.
+- `synchronize`: 기존 PR 브랜치에 새로운 커밋이 푸시되어 코드가 갱신될 때 실행된다.
 
 ### 알림 메세지
 
@@ -184,7 +185,6 @@ env:
 **보안 특징**:
 
 - **GitHub Secrets**: 민감한 Webhook URL `Git Actions secrets`에 저장
-- **환경변수 주입**: 런타임에만 URL 노출
 - **공통 Webhook**: 모든 알림이 동일한 채널로 전송
 
 #### JSON 타입 메시지 생성
