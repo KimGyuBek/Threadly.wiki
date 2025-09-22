@@ -67,5 +67,5 @@
 - CI, CD 워크플로우 완료시 Slack으로 성공/실패 알림을 전송한다.
 - 알림 내용: 워크플로우 이름, 실행상태, 실행 링크
 
-### 상세 문서: [Git Workflow Slack 알림]()
+### 상세 문서: [Git Workflow Slack 알림](Slack-알림-파이프라인-구축)
 
