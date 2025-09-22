@@ -124,3 +124,6 @@ run: docker compose -f ./infra/compose/test/docker-compose.yml down
 ```
 
 - 실행했던 Docker Compose 리소스 정리
+
+## 관련 문서
+> - [CI CD 동작 프로세스](CI-CD-동작-프로세스)
