@@ -50,5 +50,5 @@
 
 - [게시글 삭제 시 연관 데이터 삭제 동기 처리로 인한 성능 문제](https://github.com/KimGyuBek/threadly-service/issues/75)
 
-- [Spring Batch 메타 테이블 Flyway 충돌 문제]()
+- [Spring Batch 메타 테이블 Flyway 충돌 문제](https://github.com/KimGyuBek/threadly-service/wiki/Spring-Batch-%EB%A9%94%ED%83%80-%ED%85%8C%EC%9D%B4%EB%B8%94%EA%B3%BC-Flyway-%EC%B6%A9%EB%8F%8C-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
 
