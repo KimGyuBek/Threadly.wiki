@@ -77,7 +77,7 @@
 
 ---
 
-## 예시 
+## 코드 예시 
 > 사용자 비활성화 처리(`User.markAsInActive`)
  
 ### Service(`core-service`)
