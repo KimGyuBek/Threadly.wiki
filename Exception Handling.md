@@ -5,7 +5,7 @@
 ## 목차
 
 1. [개요](#개요)
-2. [일반 예외](#일반-예외controllerservice)
+2. [MVC 내부 예외](#mvc-내부-예외controllerservice)
 3. [Filter 예외](#security-filter-예외)
 4. [에러 응답](#에러-응답)
 5. [고려 사항](#고려사항)
@@ -13,41 +13,17 @@
 --- 
 
 ## 개요
-> 일반 예외는 `DispatcherServlet` 내부까지 도달해 `GlobalExceptionHandler`가 처리한다.
+> MVC 내부 예외는 `DispatcherServlet` 내부까지 도달해 `GlobalExceptionHandler`가 처리한다.
 > 
 > Security Filter 예외는 `DispatcherServlet`까지 도달하지 못 하고 filter chain 내부에서 `ExceptionTranslatorFilter`가 가로챈 후 `AuthenticationEntryPoint`가 처리한다.
 
  ---
 
-##  일반 예외(Controller/Service)
+##  MVC 내부 예외
 
 ### 흐름
 
-```
-┌─────────────┐    ┌─────────────────┐    ┌─────────────────────┐
-│   Client    │───▶│   Controller    │───▶│   Service Layer     │
-│   Request   │    │                 │    │                     │
-└─────────────┘    └─────────────────┘    └─────────────────────┘
-                              │                        │
-                              │                        │ throw CustomException
-                              │                        │ (UserException, PostException...)
-                              │                        ▼
-                              │            ┌─────────────────────┐
-                              │            │  Global Exception   │
-                              │◀───────────│     Handler         │
-                              │            │ (@RestController    │
-                              │            │     Advice)         │
-                              │            └─────────────────────┘
-                              │                        │
-                              │                        │ convert to ErrorResponse
-                              │                        ▼
-┌─────────────┐              │            ┌─────────────────────┐
-│   Client    │◀─────────────┘            │   ErrorResponse     │
-│   Response  │                           │   with ErrorCode    │
-│(HTTP Status │                           │   and message       │
-│  + JSON)    │                           └─────────────────────┘
-└─────────────┘
-```
+![mvc_exception_flow](images/mvc_exception.png)
 
 - Controller, Service, Repository에서 발생하는 예외는 `DispatcherServlet`까지 도달 후 처리된다.
 - `@RestControllerAdvice`는 예외를 감지해 `ErrorCode`를 `ErrorResponse`로 변환 후 클라이언트에게 반환한다.
@@ -98,38 +74,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
 ### 흐름
 
-```
-┌─────────────┐    ┌─────────────────────┐    ┌─────────────────────┐
-│   Client    │───▶│      Filter         │───▶│    Controller       │
-│   Request   │    │   (JWT, Status      │    │      Layer          │
-│             │    │   Validation...)     │    │                     │
-└─────────────┘    └─────────────────────┘    └─────────────────────┘
-                              │
-                              │ throw TokenException/UserException
-                              ▼
-                   ┌─────────────────────┐
-                   │  Convert to Auth    │
-                   │     Exception       │
-                   │ TokenAuthentication │
-                   │ UserAuthentication  │
-                   └─────────────────────┘
-                              │
-                              ▼
-                   ┌─────────────────────┐
-                   │ CustomAuthentication│
-                   │    EntryPoint       │
-                   │                     │
-                   └─────────────────────┘
-                              │
-                              │ handle by type & write response
-                              ▼
-┌─────────────┐    ┌─────────────────────┐
-│   Client    │◀───│   Direct Response   │
-│   Response  │    │   (bypass Global    │
-│(HTTP Status │    │   Exception Handler)│
-│  + JSON)    │    └─────────────────────┘
-└─────────────┘
-```
+![security_filter_exception_flow](images/security_filter_exception.png)
 
 - **Filter에서 발생한 예외는 `DispatcherServlet`까지 도달하지 못 한다.**
 - `@RestControllerAdvice`에서 처리 불가
@@ -196,7 +141,7 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
 
       ErrorCode errorCode = ((TokenAuthenticationException) authException).getErrorCode();
       response.setStatus(errorCode.getHttpStatus().value()); //ErrorCode에 매핑된 HttpStatus 추출
-      objectMapper.writeValue(response.getWriter(), //일반 예외 응답 포맷과 동일하게 실패 바디 작성
+      objectMapper.writeValue(response.getWriter(), //MVC 내부 예외 응답 포맷과 동일하게 실패 바디 작성
           ApiResponse.fail(errorCode));
 
       return;
@@ -219,10 +164,10 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
 ---
 
 ## 에러 응답
-> 일반 예외(`DispatcherServlet`내부)와 Security 예외(filter chain)에도 동일한 응답 포맷을 준다.
+> MVC 내부 예외(`DispatcherServlet`내부)와 Security 예외(filter chain)에도 동일한 응답 포맷을 준다.
 
 ### 예시
-**일반 예외 응답**
+**MVC 내부 예외 응답**
 ```json
 {
     "success": false,
