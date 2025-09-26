@@ -1,4 +1,4 @@
-# Exception Handling Guide
+# 예외 처리
 
 ---
 
