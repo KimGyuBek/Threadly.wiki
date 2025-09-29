@@ -36,6 +36,7 @@
 - [Flyway로 스키마 관리]()
 - [도메인 모델 / JPA 엔티티 분리 원칙](도메인-모델과-JPA-엔티티-분리-원칙)
 - [로깅]()
+- [K6를 이용한 부하 테스트]()
 - 
 
 ---
@@ -48,5 +49,6 @@
 - [Swagger UI와 ResponseBodyAdvice 충돌 문제](https://github.com/KimGyuBek/notification-service/wiki/Swagger-UI%EC%99%80-ResponseBodyAdvice-%EC%B6%A9%EB%8F%8C-%EB%AC%B8%EC%A0%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
 - [게시글 삭제 시 연관 데이터 삭제 동기 처리로 인한 성능 문제](https://github.com/KimGyuBek/threadly-service/issues/75)
 - [Spring Batch 메타 테이블 Flyway 충돌 문제](https://github.com/KimGyuBek/threadly-service/wiki/Spring-Batch-%EB%A9%94%ED%83%80-%ED%85%8C%EC%9D%B4%EB%B8%94%EA%B3%BC-Flyway-%EC%B6%A9%EB%8F%8C-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
-- [Filter 단계 예외 발생 시 오류 응답 누락 문제](Filter-단계에서-예외-발생-시-오류-응답-누락-트러블슈팅)
+- [Filter 단계에서 예외 발생 시 오류 응답 누락 문제](Filter-단계에서-예외-발생-시-오류-응답-누락-트러블슈팅)
+- [Flyway 마이그레이션 체크섬 불일치 문제 트러블슈팅](Flyway-마이그레이션-체크섬-불일치-문제-트러블슈팅)
 

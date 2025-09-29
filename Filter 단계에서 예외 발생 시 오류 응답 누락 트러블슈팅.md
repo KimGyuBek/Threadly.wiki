@@ -58,7 +58,7 @@ protected void doFilterInternal(HttpServletRequest request, HttpServletResponse 
 }
 ```
 
-## **filter에서 발생한 예외는 공통 응답 포맷이 적용되지 않는 문제 발생**
+## 응답은 오지만 **filter에서 발생한 예외는 공통 응답 포맷이 적용되지 않는 문제 발생**
 
 ### 원인 분석
 ```java
