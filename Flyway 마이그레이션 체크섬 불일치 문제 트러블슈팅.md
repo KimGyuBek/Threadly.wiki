@@ -222,7 +222,6 @@ Process finished with exit code 0
 | Version | Description                         | Script                                       | Checksum    | Installed By | Installed On        |
 |---------|-------------------------------------|----------------------------------------------|-------------|--------------|---------------------|
 | 1       | create users table                  | V1__create_users_table.sql                   | -1603742227 | threadly     | 2025-09-26 20:06:08 |
-| 5       | create user profile table           | V5__create_user_profile_table.sql            | 1986168597  | threadly     | 2025-09-26 20:06:08 |
 | ...     | ...                                 | ...                                          | ...         | ...          | ...                 |
 | 23      | analyze tables after index creation | V23__analyze_tables_after_index_creation.sql | -1956571449 | threadly     | 2025-09-26 20:06:08 |
 
@@ -245,6 +244,7 @@ public class FlywayConfig {
   }
 }
 ```
+
 - `repair():` DB `flyway_schema_history` 테이블에 저장된 체크섬 값을 현재 로컬 마이그레이션 파일 기준으로 생성한다.
 - `migreate():` 체크섬이 갱신된 상태에서 다시 마이그레이션을 적용해 애플리케이션이 정상적으로 부팅되도록 한다.
 
