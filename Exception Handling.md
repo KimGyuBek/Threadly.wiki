@@ -1,21 +1,20 @@
 # 예외 처리
 
----
-
-## 목차
-
-1. [개요](#개요)
-2. [MVC 내부 예외](#mvc-내부-예외controllerservice)
-3. [Filter 예외](#security-filter-예외)
-4. [에러 응답](#에러-응답)
-5. [고려 사항](#고려사항)
-
 --- 
 
 ## 개요
 > MVC 내부 예외는 `DispatcherServlet` 내부까지 도달해 `GlobalExceptionHandler`가 처리한다.
-> 
+>
 > Security Filter 예외는 `DispatcherServlet`까지 도달하지 못 하고 filter chain 내부에서 `ExceptionTranslatorFilter`가 가로챈 후 `AuthenticationEntryPoint`가 처리한다.
+
+---
+
+## 목차
+
+1. [MVC 내부 예외](#mvc-내부-예외controllerservice)
+2. [Filter 예외](#security-filter-예외)
+3. [에러 응답](#에러-응답)
+4. [고려 사항](#고려사항)
 
  ---
 

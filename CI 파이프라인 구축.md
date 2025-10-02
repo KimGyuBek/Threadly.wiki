@@ -4,7 +4,7 @@
 
 ## 개요
 
-> 자동화된 CI 파이프라인을 구축하여 PR 생성 시 자동으로 빌드 및 테스트를 실행해준다.
+> 자동화된 CI 파이프라인을 구축하여 PR 생성 시 자동으로 빌드 및 테스트를 실행한다.
  - threadly-service: [ci.yml](https://github.com/KimGyuBek/threadly-service/blob/master/.github/workflows/ci.yml)
  - notification-service: [ci.yml](https://github.com/KimGyuBek/notification-service/blob/master/.github/workflows/ci.yml)
 

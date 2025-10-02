@@ -1,6 +1,8 @@
 # Entity Modeling Guide
 
-이 문서는 Threadly 서비스의 도메인 엔티티와 모델링 구조를 설명합니다.
+## 개요
+
+Threadly는 DDD(Domain-Driven Design) 패턴을 적용하여 비즈니스 로직을 도메인 엔티티에 캡슐화합니다.
 
 ## 목차
 
@@ -11,9 +13,6 @@
 5. [상태 관리](#상태-관리)
 6. [도메인 규칙](#도메인-규칙)
 
-## 개요
-
-Threadly는 DDD(Domain-Driven Design) 패턴을 적용하여 비즈니스 로직을 도메인 엔티티에 캡슐화합니다.
 
 ### 도메인 위치
 - 패키지: `com.threadly.core.domain`
