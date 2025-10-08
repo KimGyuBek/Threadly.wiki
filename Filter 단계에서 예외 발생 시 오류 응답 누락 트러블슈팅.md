@@ -117,8 +117,16 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
 ---
 
 ## 결론
-Filter에서 발생한 예외는 단순히 `throw`만 해서는 `ExceptionTranslationFilter`까지 도달하지 못한다.  
+### 1. `ExceptionTranslationFilter` 이후에 등록된 필터에서 `AuthenticationException` 발생 시
+![exception_flow_01](images/trouble-shooting/filter-exception/exception_flow_01.png)
+
+### 2. `ExceptionTranslationFilter` 이전에 등록된 필터에서 `AuthenticationException` 발생 시
+![exception_flow_02](images/trouble-shooting/filter-exception/exception_flow_02.png)
+
+`ExceptionTranslatorFilter` 이전에 등록된 Filter에서 발생한 예외는 단순히 `throw`만 해서는 `ExceptionTranslationFilter`까지 도달하지 못한다.  
 그 결과 `AuthenticationEntryPoint`가 실행되지 않아 실패 응답이 내려가지 않고, `@ResponseBodyAdvice` 역시 적용되지 않는다.
+
+
 
 따라서 해결책은 두 가지다:
 - **필터 내부에서 직접 `AuthenticationEntryPoint.commence()`를 호출**하고 체인을 종료한다.
