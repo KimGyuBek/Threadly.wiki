@@ -76,10 +76,8 @@ POST_DELETE_BLOCKED("TLY3006", "차단된 게시글은 삭제할 수 없습니�
 POST_ALREADY_DELETED_ACTION("TLY3007", "이미 삭제된 게시글은 다시 삭제할 수 없습니다.", HttpStatus.BAD_REQUEST),
 POST_BLOCKED("TLY3008", "블라인드 된 게시글입니다.", HttpStatus.BAD_REQUEST),
 POST_ARCHIVED("TLY3009", "비공개 처리된 게시글입니다.", HttpStatus.BAD_REQUEST),
-POST_LIKE_NOT_ALLOWED("TLY3010", "삭제되었거나 차단된 게시글에는 좋아요를 누를 수 없습니다.",
-    HttpStatus.BAD_REQUEST),
-POST_NOT_ACCESSIBLE("TLY3011", "이 게시글은 볼 수 없습니다.",
-    HttpStatus.BAD_REQUEST),
+POST_LIKE_NOT_ALLOWED("TLY3010", "삭제되었거나 차단된 게시글에는 좋아요를 누를 수 없습니다.", HttpStatus.BAD_REQUEST),
+POST_NOT_ACCESSIBLE("TLY3011", "이 게시글은 볼 수 없습니다.", HttpStatus.BAD_REQUEST),
 
 /*PostComment*/
 POST_COMMENT_NOT_FOUND("TLY3100", "댓글을 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
@@ -90,16 +88,11 @@ POST_COMMENT_CONTENT_EMPTY("TLY3104", "댓글 내용이 비어있습니다.", Ht
 POST_COMMENT_LIKE_DUPLICATED("TLY3105", "이미 좋아요를 누른 댓글입니다.", HttpStatus.CONFLICT),
 POST_COMMENT_LIKE_NOT_FOUND("TLY3106", "좋아요를 누르지 않은 댓글입니다.", HttpStatus.BAD_REQUEST),
 POST_COMMENT_DELETE_BLOCKED("TLY3107", "차단된 댓글은 삭제할 수 없습니다.", HttpStatus.BAD_REQUEST),
-POST_COMMENT_PARENT_POST_INACTIVE("TLY3108", "댓글이 속한 게시글은 현재 수정/삭제할 수 없습니다.",
-    HttpStatus.BAD_REQUEST),
-POST_COMMENT_LIKE_NOT_ALLOWED("TLY3109", "삭제되었거나 차단된 댓글에는 좋아요를 누를 수 없습니다.",
-    HttpStatus.BAD_REQUEST),
-POST_COMMENT_BLOCKED("TLY3110", "차단된 댓글입니다.",
-    HttpStatus.BAD_REQUEST),
-POST_COMMENT_DELETED("TLY3111", "삭제된 댓글입니다.",
-    HttpStatus.BAD_REQUEST),
-POST_COMMENT_NOT_ACCESSIBLE("TLY3112", "이 댓글은 볼 수 없습니다.",
-    HttpStatus.BAD_REQUEST),
+POST_COMMENT_PARENT_POST_INACTIVE("TLY3108", "댓글이 속한 게시글은 현재 수정/삭제할 수 없습니다.", HttpStatus.BAD_REQUEST),
+POST_COMMENT_LIKE_NOT_ALLOWED("TLY3109", "삭제되었거나 차단된 댓글에는 좋아요를 누를 수 없습니다.", HttpStatus.BAD_REQUEST),
+POST_COMMENT_BLOCKED("TLY3110", "차단된 댓글입니다.", HttpStatus.BAD_REQUEST),
+POST_COMMENT_DELETED("TLY3111", "삭제된 댓글입니다.", HttpStatus.BAD_REQUEST),
+POST_COMMENT_NOT_ACCESSIBLE("TLY3112", "이 댓글은 볼 수 없습니다.", HttpStatus.BAD_REQUEST),
 
 /*Image*/
 IMAGE_NOT_FOUND("TLY4000", "이미지를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
@@ -112,8 +105,7 @@ IMAGE_EXTENSION_MISMATCH("TLY4006", "확장자가 일치하지 않습니다.", H
 IMAGE_ASPECT_RATIO_INVALID("TLY4007", "허용되지 않는 이미지 비율입니다.", HttpStatus.BAD_REQUEST),
 
 /*PostImage*/
-POST_IMAGE_UPLOAD_LIMIT_EXCEEDED("TLY4100", "최대 업로드 가능한 이미지 수를 초과했습니다.",
-    HttpStatus.BAD_REQUEST),
+POST_IMAGE_UPLOAD_LIMIT_EXCEEDED("TLY4100", "최대 업로드 가능한 이미지 수를 초과했습니다.", HttpStatus.BAD_REQUEST),
 POST_IMAGE_OWNER_MISMATCH("TLY4101", "사용자에게 해당 게시글 이미지에 대한 권한이 없습니다.", HttpStatus.FORBIDDEN),
 POST_IMAGE_ALREADY_ATTACHED("TLY4102", "이미 게시글에 첨부된 이미지입니다.", HttpStatus.BAD_REQUEST),
 POST_IMAGE_TEMP_EXPIRED("TLY4103", "임시 업로드 이미지의 유효 시간이 만료되었습니다.", HttpStatus.GONE),
