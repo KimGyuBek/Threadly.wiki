@@ -232,7 +232,6 @@ public class UserEntity extends BaseEntity {
 ## **2. 테스트 용이성**
 
 ```java
-
 @Test
 void 사용자_삭제후_차단_불가() {
   // given
