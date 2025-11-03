@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/gimgyubaeg/workspace/java/project/ecommerce/threadly_docs_wiki/**)",
+      "Read(//Users/gimgyubaeg/workspace/java/project/ecommerce/**)",
+      "Bash(cat:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
