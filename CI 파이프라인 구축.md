@@ -5,8 +5,9 @@
 ## 개요
 
 > 자동화된 CI 파이프라인을 구축하여 PR 생성 시 자동으로 빌드 및 테스트를 실행한다.
- - threadly-service: [ci.yml](https://github.com/KimGyuBek/threadly-service/blob/master/.github/workflows/ci.yml)
- - notification-service: [ci.yml](https://github.com/KimGyuBek/notification-service/blob/master/.github/workflows/ci.yml)
+
+- threadly-service: [ci.yml](https://github.com/KimGyuBek/threadly-service/blob/master/.github/workflows/ci.yml)
+- notification-service: [ci.yml](https://github.com/KimGyuBek/notification-service/blob/master/.github/workflows/ci.yml)
 
 ---
 
@@ -26,7 +27,7 @@ on:
     types: [ opened, synchronize, reopened ]
     branches: [ develop, master ]
     paths-ignore:
-      # 제외 항목 설정
+    # 제외 항목 설정
   workflow_dispatch:
 ```
 
@@ -106,7 +107,20 @@ run: ./gradlew test --no-daemon
 
 - 테스트 실행
 
-6). 테스트 레포트 업로드
+6). 모듈별 커버리지 Summary 생성
+
+```yaml
+      - name: 모듈별 커버리지 Summary 생성
+        if: always()
+        run: |
+          ./gradlew printCoverageSummaryMarkdown --no-daemon
+          cat build/reports/coverage-summary.md >> $GITHUB_STEP_SUMMARY
+```
+
+- 각 모듈별 Jacoco를 통해 측정된 테스트 커버리지를 측정 후 결과를 취합해 Github Actions의 Job Summary에 출력한다.
+- 이를 통해 Workflow 실행 후 각 모듈이 테스트 커버리지를 확인 가능
+
+7). 테스트 레포트 업로드
 
 ```yaml
 uses: actions/upload-artifact@v4
@@ -117,7 +131,7 @@ with:
 
 - 테스트 결과를 Artifact로 저장해 이후 workflow 종료 후에도 확인 가능
 
-7). 테스트 인프라 종료
+8)테스트 인프라 종료
 
 ```yaml
 run: docker compose -f ./infra/compose/test/docker-compose.yml down
@@ -126,4 +140,6 @@ run: docker compose -f ./infra/compose/test/docker-compose.yml down
 - 실행했던 Docker Compose 리소스 정리
 
 ## 관련 문서
-> - [CI CD 동작 프로세스](CI-CD-동작-프로세스)
+
+- [CI CD 동작 프로세스](CI-CD-동작-프로세스)
+- [Jacoco를 이용한 테스트 커버리지 측정](Jacoco-커버리지-측정)
