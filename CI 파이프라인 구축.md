@@ -110,11 +110,9 @@ run: ./gradlew test --no-daemon
 6). 모듈별 커버리지 Summary 생성
 
 ```yaml
-      - name: 모듈별 커버리지 Summary 생성
-        if: always()
-        run: |
-          ./gradlew printCoverageSummaryMarkdown --no-daemon
-          cat build/reports/coverage-summary.md >> $GITHUB_STEP_SUMMARY
+run: |
+  ./gradlew printCoverageSummaryMarkdown --no-daemon
+  cat build/reports/coverage-summary.md >> $GITHUB_STEP_SUMMARY
 ```
 
 - 각 모듈별 Jacoco를 통해 측정된 테스트 커버리지를 측정 후 결과를 취합해 Github Actions의 Job Summary에 출력한다.
