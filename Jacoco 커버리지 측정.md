@@ -51,16 +51,16 @@ CODE COVERAGE SUMMARY (BY MODULE)
 ====================================================================================================
 MODULE                     INSTRUCTION       BRANCH         LINE       METHOD        CLASS
 ----------------------------------------------------------------------------------------------------
-core-domain                      46.1%        44.4%        55.9%        46.6%        50.0%
+core-domain                      44.3%        44.4%        53.3%        43.7%        37.5%
 core-service                     80.8%        74.4%        80.6%        82.8%        93.1%
-threadly-commons                 37.1%        14.5%        56.5%        32.9%        50.0%
-adapter-persistence              58.8%       100.0%        64.2%        57.1%       100.0%
-adapter-redis                    61.4%         0.0%        57.5%        66.7%       100.0%
+threadly-commons                 29.6%        12.9%        42.9%        25.3%        33.3%
+adapter-persistence              76.6%        87.5%        79.2%        69.8%       100.0%
+adapter-redis                    77.9%       100.0%        75.5%        80.4%       100.0%
 adapter-storage                  90.2%       100.0%        85.7%       100.0%       100.0%
-adapter-kafka                    34.7%         0.0%        24.4%        33.3%        20.0%
-app-api                          90.5%        75.0%        90.2%        87.9%        90.0%
-app-batch                        18.0%         5.6%        22.8%        42.6%        54.1%
-====================================================================================================```
+adapter-kafka                    14.4%         0.0%        17.7%        16.2%        14.3%
+app-api                          88.4%        76.3%        88.7%        84.5%        89.8%
+app-batch                         8.5%         3.8%        10.6%        27.3%        41.4%
+====================================================================================================
 ```
 
 ### notification-service
@@ -71,14 +71,15 @@ app-batch                        18.0%         5.6%        22.8%        42.6%   
 ====================================================================================================
 MODULE                     INSTRUCTION       BRANCH         LINE       METHOD        CLASS
 ----------------------------------------------------------------------------------------------------
-core-domain                      33.9%         3.3%        76.5%        54.5%       100.0%
-core-service                     97.5%        93.3%        97.3%        92.9%        83.3%
-notification-commons             58.2%       100.0%        68.9%        52.9%        50.0%
-adapter-persistence              62.5%         0.0%        62.3%        63.0%       100.0%
+core-domain                      33.5%         3.3%        60.0%        46.7%        40.0%
+core-service                     97.8%        95.7%        97.6%        93.8%        87.5%
+core-port                        13.1%         0.0%         8.8%         9.4%         8.3%
+notification-commons             53.3%        41.7%        60.0%        53.8%        42.9%
+adapter-persistence              29.9%         0.0%        58.2%        48.5%        80.0%
 adapter-redis                    54.7%       100.0%        52.9%        55.6%       100.0%
-adapter-kafka                    66.7%        60.0%        61.4%        66.7%        66.7%
-app-api                          88.8%        46.4%        84.9%        77.8%       100.0%
-====================================================================================================```
+adapter-kafka                    34.4%         9.4%        57.1%        51.5%        80.0%
+app-api                          81.6%        47.2%        78.4%        80.6%       100.0%
+====================================================================================================
 ```
 
 > 일부 모듈(`adapter-persistence`, `adapter-redis`, `app-batch` 등)은 **각 모듈의 단위 테스트만 기준으로 보면 커버리지가 낮게
@@ -110,13 +111,7 @@ app-api                          88.8%        46.4%        84.9%        77.8%   
 
 ## 커버리지 제외 패턴
 
-> 테스트 커버리지 향상을 위해서 다음과 같은 테스트가 불 필요한 코드는 제외한다
-
-- `Enum`, `Record` 등 단순 데이터 객체
-- `CustomException`, `Filter`, `ErrorCode` 등 로직이 없는 클래스
-- `Port`, `UseCase`와 등의 인터페이스 계층
-- `Config` 설정 파일
-- `JpaRepository`와 같은 `Spring Data` 인터페이스
+> 의미 있는 커버리지 지표를 위해서 보일러플레이트, 단순 데이터 객체, 인터페이스 등은 Jacoco 측정 대상에서 제외한다.
 
 테스트 대상에서 제외되는 클래스 패턴은 `gradle/jacoco.gradle.kts`에 정의되어 있다.
 
@@ -124,41 +119,22 @@ app-api                          88.8%        46.4%        84.9%        77.8%   
 <summary>제외 대상</summary>
 
 ```kotlin
-// DTO 및 전송 객체
-"**/*Command.class"
-"**/*Query.class"
-"**/*Response.class"
-"**/*Request.class"
-"**/*ApiResponse.class"
-"**/*Details.class"
-
-// 데이터 클래스
-"**/*Entity.class"
-"**/*Model.class"
-"**/*Doc.class"
-
-// Enum
-"**/*Type.class"
-"**/*Status.class"
-"**/*Event.class"
-"**/*Code.class"
-
-// 인터페이스
-"**/*Port.class"
-"**/*UseCase.class"
-
-// 설정 및 모듈
-"**/*Config.class"
-"**/*Properties.class"
-"**/*Module.class"
-"**/*Application.class"
-
-// 예외
-"**/*Exception.class"
-
-// 매퍼 및 레포지토리
-"**/adapter/persistence/**/repository/**/*.class"
-"**/adapter/persistence/**/*Repository.class"
+exclude(
+    "**/*Application.class",
+    "**/*Config.class",
+    "**/*Properties.class",
+    "**/*Module.class",
+    "**/dto/**/*Request.class",
+    "**/dto/**/*Response.class",
+    "**/dto/**/*Command.class",
+    "**/dto/**/*ApiResponse.class",
+    "**/*Exception.class",
+    "**/ErrorCode.class",
+    "**/*Type.class",
+    "**/*Status.class",
+    "**/port/**/*Port.class",
+    "**/port/**/*UseCase.class"
+)
 ```
 
 </details>
@@ -169,6 +145,9 @@ app-api                          88.8%        46.4%        84.9%        77.8%   
 
 커버리지의 수치보다는 통합 환경에서의 실제 기능이 올바르게 작동하는지에 더 집중했으며,
 이를 위해 `app-api` 모듈의 API 기반 E2E 통합 테스트를 통해서 전체 흐름을 테스트하고 검증했다.
+
+다만, 커버리지를 높이기 위해 무분별하게 많은 코드를 exclude 하는 방식은 단순히 테스트 커버리지 수치를 올리기 위한 행위에 불과하다. 
+따라서 불필요한 보일러 플레이트나 단순 데이터 객체만 제외하고, 실제 로직이 있는 코드들은 모두 커버리지 측정 대상으로 유지하여 수치가 아닌 실질적인 품질 지표를 목표로 했다.
 
 ---
 
