@@ -2,7 +2,7 @@
 
 ### 증상
 
-- 배포 후 게시글 이미지가 표시되지 않는 문제 발생
+- 운영 중 배포 후 게시글 이미지가 표시되지 않는 문제 발생했다.
 
 <img src="images/trouble-shooting/lost-uploads/01.png" alt="이미지 누락 스크린샷" width="200"/>
 
