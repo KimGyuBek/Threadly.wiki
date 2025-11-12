@@ -236,8 +236,6 @@ postComment.markAsDeleted(...) // 댓글 삭제도 PostComment Aggregate의 책�
 >
 > 일르 통해 `Aggregate` 경계의 독립성과 응집도를 유지한다.
 
-### 구조
-
 ---
 
 ## 관련 문서
