@@ -137,28 +137,6 @@ public enum FollowStatus {
 > - 각 `Context`는 독립 모델을 유지하고, 다른 `Context`의 내부 구현을 직접 참조하지 않는다.
 > - 경계 밖에서는 **의미(사실)**만 교환하며, 내부 구현 디테일은 숨긴다.
 
-### 구조
-
-### UserContext
-
-- 책임: 사용자 계정, 인증, 프로필 관리 등
-- 주요 Aggregate: User, UserProfile
-
-### Post Context
-
-- 책임: 게시글 댓글 , 좋아요 관리 등
-- 주요 Aggregate: Post, PostComment, PostLike, PostCommentLike
-
-### Follow Context
-
-- 책임: 팔로우 관계 관리
-- 주요 Aggregate: Follow
-
-### Notification Context
-
-- 책임: 알림 생성, 조회, 읽음 처리 등
-- Aggregate: Notification
-
 ---
 
 ## Aggregate
