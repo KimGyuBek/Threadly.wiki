@@ -212,7 +212,7 @@ postComment.markAsDeleted(...) // 댓글 삭제도 PostComment Aggregate의 책�
 >
 > 서로의 내부 로직에는 접근하지 않는다.
 >
-> 일르 통해 `Aggregate` 경계의 독립성과 응집도를 유지한다.
+> 이를 통해 `Aggregate` 경계의 독립성과 응집도를 유지한다.
 
 ---
 
