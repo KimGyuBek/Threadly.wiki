@@ -1,4 +1,4 @@
-# Threadly
+# Threadly WIKI
 
 Threadly를 만들면서 경험한 
 
