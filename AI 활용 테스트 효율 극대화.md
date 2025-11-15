@@ -14,325 +14,48 @@ AI는 반복적이고 시간이 많이 드는 작업을 담당하는 방식으�
 
 브랜치 단위로 기능을 추가하거나 수정할 때마다 테스트를 통해 정상 동작을 검증하는 구조다.
 
-이 테스트 코드 작성 과정 또한 반복 작업이 많고 시간이 걸리기 때문에  AI를 적극 활용했다.
+이 테스트 과정 또한 반복 작업이 많고 시간이 걸리기 때문에  AI를 적극 활용했다.
+
+### AI를 활용한 부분과 직접 수행한 부분의 구분
+Threadly에서 AI는 테스트 전체를 대신 작성하는 도구가 아니라,
+
+이미 구축된 테스트 구조 위에서 반복적인 작성 작업만 보조하는 역할을 한다.
 
 <br>
+
+가장 중요한 테스트인 **API 통합 테스트(`app-api` 모듈)는
+
+실제 서비스 흐름을 그대로 검증해야 하기 때문에 모든 케이스를 직접 설계하고 구현했다.
+
+**여기서는 AI를 사용하지 않았다.**
+
+<br>
+
+### AI가 역할을 수행한 부분
+
+주로 **반복되는 분기 테스트가 많은 `core-service` 모듈의 단위 테스트에서 AI를 활용했다.**
 
 다음과 같은 흐름으로 AI를 활용했다.
 
 1. "이 브랜치에서 이 기능이 변경됐다. 이 영역의 테스트 코드를 작성하라."고 AI에게 지시
 2. `Claude`가 CLI를 통해 직접 `git` 명령어를 실행하며 변경 사항을 분석
 3. 변경되거나 추가된 도메인/서비스 로직을 기준으로 테스트 케이스를 설계
-
-<details>
-<summary>AI 설계 계획 예시</summary>
-
-```text
-╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Ready to code?                                                                                                              │
-│                                                                                                                             │
-│ Here is Claude's plan:                                                                                                      │
-│ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
-│ │ Follow 요청 기능 테스트 코드 작성 계획                                                                                  │ │
-│ │                                                                                                                         │ │
-│ │ 📋 상황 가정                                                                                                            │ │
-│ │                                                                                                                         │ │
-│ │ 새로 구현한 기능: FollowCommandService.followUser() - 사용자 팔로우 요청 기능                                           │ │
-│ │                                                                                                                         │ │
-│ │ @Transactional                                                                                                          │ │
-│ │ @Override                                                                                                               │ │
-│ │ public FollowUserApiResponse followUser(FollowUserCommand command) {                                                    │ │
-│ │     // 1. 자기 자신 팔로우 검증                                                                                         │ │
-│ │     // 2. 대상 사용자 존재 여부 확인                                                                                    │ │
-│ │     // 3. 대상 사용자 상태 검증                                                                                         │ │
-│ │     // 4. Follow 도메인 생성                                                                                            │ │
-│ │     // 5. 공개/비공개 계정 처리 (APPROVED or PENDING)                                                                   │ │
-│ │     // 6. Follow 저장                                                                                                   │ │
-│ │     // 7. 알림 이벤트 발행                                                                                              │ │
-│ │     // 8. 응답 반환                                                                                                     │ │
-│ │ }                                                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ 테스트가 필요한 이유:                                                                                                   │ │
-│ │ - 공개/비공개 계정에 따른 분기 처리 검증 필요                                                                           │ │
-│ │ - 예외 상황 처리 검증 필요                                                                                              │ │
-│ │ - 알림 이벤트 발행 검증 필요                                                                                            │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 🎯 테스트 작성 계획                                                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ 작성할 파일                                                                                                             │ │
-│ │                                                                                                                         │ │
-│ │ - threadly-service/threadly-core/core-service/src/test/java/com/threadly/core/service/follow/FollowCommandServiceTest.j │ │
-│ │ ava                                                                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ 테스트 케이스 (총 6개)                                                                                                  │ │
-│ │                                                                                                                         │ │
-│ │ 1. ✅ 공개 계정 팔로우 성공 테스트                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ 시나리오: 공개 계정 사용자를 팔로우하면 즉시 APPROVED 상태로 팔로우됨                                                   │ │
-│ │                                                                                                                         │ │
-│ │ Given:                                                                                                                  │ │
-│ │ - 팔로우 요청자: user1                                                                                                  │ │
-│ │ - 대상 사용자: user2 (공개 계정, isPrivate = false)                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ When:                                                                                                                   │ │
-│ │ - followUser(userId: "user1", targetUserId: "user2") 호출                                                               │ │
-│ │                                                                                                                         │ │
-│ │ Then:                                                                                                                   │ │
-│ │ - Follow 엔티티가 APPROVED 상태로 생성됨                                                                                │ │
-│ │ - followCommandPort.createFollow() 호출됨                                                                               │ │
-│ │ - FOLLOW 타입 알림 이벤트 발행됨                                                                                        │ │
-│ │ - 응답의 followStatus가 APPROVED임                                                                                      │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 2. ✅ 비공개 계정 팔로우 요청 성공 테스트                                                                                │ │
-│ │                                                                                                                         │ │
-│ │ 시나리오: 비공개 계정 사용자를 팔로우하면 PENDING 상태로 요청 생성됨                                                    │ │
-│ │                                                                                                                         │ │
-│ │ Given:                                                                                                                  │ │
-│ │ - 팔로우 요청자: user1                                                                                                  │ │
-│ │ - 대상 사용자: user2 (비공개 계정, isPrivate = true)                                                                    │ │
-│ │                                                                                                                         │ │
-│ │ When:                                                                                                                   │ │
-│ │ - followUser(userId: "user1", targetUserId: "user2") 호출                                                               │ │
-│ │                                                                                                                         │ │
-│ │ Then:                                                                                                                   │ │
-│ │ - Follow 엔티티가 PENDING 상태로 생성됨                                                                                 │ │
-│ │ - followCommandPort.createFollow() 호출됨                                                                               │ │
-│ │ - FOLLOW_REQUEST 타입 알림 이벤트 발행됨                                                                                │ │
-│ │ - 응답의 followStatus가 PENDING임                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 3. ❌ 자기 자신 팔로우 실패 테스트                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ 시나리오: 자기 자신을 팔로우하면 예외 발생                                                                              │ │
-│ │                                                                                                                         │ │
-│ │ Given:                                                                                                                  │ │
-│ │ - 팔로우 요청자: user1                                                                                                  │ │
-│ │ - 대상 사용자: user1 (자기 자신)                                                                                        │ │
-│ │ - followValidator.validateNotSelfFollow() → FollowException 발생                                                        │ │
-│ │                                                                                                                         │ │
-│ │ When:                                                                                                                   │ │
-│ │ - followUser(userId: "user1", targetUserId: "user1") 호출                                                               │ │
-│ │                                                                                                                         │ │
-│ │ Then:                                                                                                                   │ │
-│ │ - FollowException 발생                                                                                                  │ │
-│ │ - ErrorCode: SELF_FOLLOW_NOT_ALLOWED                                                                                    │ │
-│ │ - followCommandPort.createFollow() 호출되지 않음                                                                        │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 4. ❌ 존재하지 않는 사용자 팔로우 실패 테스트                                                                            │ │
-│ │                                                                                                                         │ │
-│ │ 시나리오: 존재하지 않는 사용자를 팔로우하면 예외 발생                                                                   │ │
-│ │                                                                                                                         │ │
-│ │ Given:                                                                                                                  │ │
-│ │ - 팔로우 요청자: user1                                                                                                  │ │
-│ │ - 대상 사용자: "nonexistent" (존재하지 않음)                                                                            │ │
-│ │ - userValidator.getUserByIdOrElseThrow() → UserException 발생                                                           │ │
-│ │                                                                                                                         │ │
-│ │ When:                                                                                                                   │ │
-│ │ - followUser(userId: "user1", targetUserId: "nonexistent") 호출                                                         │ │
-│ │                                                                                                                         │ │
-│ │ Then:                                                                                                                   │ │
-│ │ - UserException 발생                                                                                                    │ │
-│ │ - ErrorCode: USER_NOT_FOUND                                                                                             │ │
-│ │ - followCommandPort.createFollow() 호출되지 않음                                                                        │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 5. ❌ 비활성 사용자 팔로우 실패 테스트                                                                                   │ │
-│ │                                                                                                                         │ │
-│ │ 시나리오: 비활성(탈퇴/정지) 사용자를 팔로우하면 예외 발생                                                               │ │
-│ │                                                                                                                         │ │
-│ │ Given:                                                                                                                  │ │
-│ │ - 팔로우 요청자: user1                                                                                                  │ │
-│ │ - 대상 사용자: user2 (상태: INACTIVE)                                                                                   │ │
-│ │ - userValidator.validateUserStatusWithException() → UserException 발생                                                  │ │
-│ │                                                                                                                         │ │
-│ │ When:                                                                                                                   │ │
-│ │ - followUser(userId: "user1", targetUserId: "user2") 호출                                                               │ │
-│ │                                                                                                                         │ │
-│ │ Then:                                                                                                                   │ │
-│ │ - UserException 발생                                                                                                    │ │
-│ │ - ErrorCode: USER_INACTIVE 또는 USER_DELETED                                                                            │ │
-│ │ - followCommandPort.createFollow() 호출되지 않음                                                                        │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 6. ✅ 알림 이벤트 발행 검증 테스트                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ 시나리오: 팔로우 성공 시 올바른 알림 이벤트가 발행됨                                                                    │ │
-│ │                                                                                                                         │ │
-│ │ Given:                                                                                                                  │ │
-│ │ - 공개 계정 케이스와 비공개 계정 케이스 각각 테스트                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ When:                                                                                                                   │ │
-│ │ - followUser() 호출                                                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ Then:                                                                                                                   │ │
-│ │ - 공개 계정: NotificationType.FOLLOW 이벤트 발행                                                                        │ │
-│ │ - 비공개 계정: NotificationType.FOLLOW_REQUEST 이벤트 발행                                                              │ │
-│ │ - applicationEventPublisher.publishEvent() 정확히 1번 호출                                                              │ │
-│ │ - 이벤트의 receiverId가 targetUserId와 일치                                                                             │ │
-│ │ - 이벤트의 senderId가 userId와 일치                                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 🛠 테스트 코드 구조                                                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ 클래스 구조                                                                                                             │ │
-│ │                                                                                                                         │ │
-│ │ @ExtendWith(MockitoExtension.class)                                                                                     │ │
-│ │ class FollowCommandServiceTest {                                                                                        │ │
-│ │                                                                                                                         │ │
-│ │     @Mock                                                                                                               │ │
-│ │     private UserValidator userValidator;                                                                                │ │
-│ │                                                                                                                         │ │
-│ │     @Mock                                                                                                               │ │
-│ │     private FollowValidator followValidator;                                                                            │ │
-│ │                                                                                                                         │ │
-│ │     @Mock                                                                                                               │ │
-│ │     private FollowCommandPort followCommandPort;                                                                        │ │
-│ │                                                                                                                         │ │
-│ │     @Mock                                                                                                               │ │
-│ │     private ApplicationEventPublisher applicationEventPublisher;                                                        │ │
-│ │                                                                                                                         │ │
-│ │     @InjectMocks                                                                                                        │ │
-│ │     private FollowCommandService followCommandService;                                                                  │ │
-│ │                                                                                                                         │ │
-│ │     // 테스트 메서드들...                                                                                               │ │
-│ │ }                                                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ Given-When-Then 패턴 적용                                                                                               │ │
-│ │                                                                                                                         │ │
-│ │ @Test                                                                                                                   │ │
-│ │ @DisplayName("공개 계정 팔로우 성공 - APPROVED 상태로 즉시 팔로우")                                                     │ │
-│ │ void followUser_PublicAccount_Success() {                                                                               │ │
-│ │     // Given                                                                                                            │ │
-│ │     String userId = "user1";                                                                                            │ │
-│ │     String targetUserId = "user2";                                                                                      │ │
-│ │                                                                                                                         │ │
-│ │     User targetUser = User.builder()                                                                                    │ │
-│ │         .userId(targetUserId)                                                                                           │ │
-│ │         .isPrivate(false)  // 공개 계정                                                                                 │ │
-│ │         .build();                                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │     when(userValidator.getUserByIdOrElseThrow(targetUserId))                                                            │ │
-│ │         .thenReturn(targetUser);                                                                                        │ │
-│ │                                                                                                                         │ │
-│ │     // When                                                                                                             │ │
-│ │     FollowUserApiResponse response = followCommandService.followUser(                                                   │ │
-│ │         new FollowUserCommand(userId, targetUserId)                                                                     │ │
-│ │     );                                                                                                                  │ │
-│ │                                                                                                                         │ │
-│ │     // Then                                                                                                             │ │
-│ │     assertThat(response.followStatus()).isEqualTo(FollowStatus.APPROVED);                                               │ │
-│ │                                                                                                                         │ │
-│ │     // Follow 생성 검증                                                                                                 │ │
-│ │     verify(followCommandPort).createFollow(argThat(follow ->                                                            │ │
-│ │         follow.getFollowerId().equals(userId) &&                                                                        │ │
-│ │         follow.getFollowingId().equals(targetUserId) &&                                                                 │ │
-│ │         follow.getStatusType() == FollowStatus.APPROVED                                                                 │ │
-│ │     ));                                                                                                                 │ │
-│ │                                                                                                                         │ │
-│ │     // 알림 이벤트 발행 검증                                                                                            │ │
-│ │     verify(applicationEventPublisher).publishEvent(argThat(event -> {                                                   │ │
-│ │         NotificationPublishCommand cmd = (NotificationPublishCommand) event;                                            │ │
-│ │         return cmd.getReceiverId().equals(targetUserId) &&                                                              │ │
-│ │                cmd.getSenderId().equals(userId) &&                                                                      │ │
-│ │                cmd.getNotificationType() == NotificationType.FOLLOW;                                                    │ │
-│ │     }));                                                                                                                │ │
-│ │ }                                                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ 예외 테스트                                                                                                             │ │
-│ │                                                                                                                         │ │
-│ │ @Test                                                                                                                   │ │
-│ │ @DisplayName("자기 자신 팔로우 실패 - FollowException 발생")                                                            │ │
-│ │ void followUser_SelfFollow_ThrowsException() {                                                                          │ │
-│ │     // Given                                                                                                            │ │
-│ │     String userId = "user1";                                                                                            │ │
-│ │                                                                                                                         │ │
-│ │     doThrow(new FollowException(ErrorCode.SELF_FOLLOW_NOT_ALLOWED))                                                     │ │
-│ │         .when(followValidator)                                                                                          │ │
-│ │         .validateNotSelfFollow(userId, userId);                                                                         │ │
-│ │                                                                                                                         │ │
-│ │     // When & Then                                                                                                      │ │
-│ │     assertThatThrownBy(() ->                                                                                            │ │
-│ │         followCommandService.followUser(new FollowUserCommand(userId, userId))                                          │ │
-│ │     )                                                                                                                   │ │
-│ │     .isInstanceOf(FollowException.class)                                                                                │ │
-│ │     .hasFieldOrPropertyWithValue("errorCode", ErrorCode.SELF_FOLLOW_NOT_ALLOWED);                                       │ │
-│ │                                                                                                                         │ │
-│ │     // 저장 메서드가 호출되지 않았는지 검증                                                                             │ │
-│ │     verify(followCommandPort, never()).createFollow(any());                                                             │ │
-│ │     verify(applicationEventPublisher, never()).publishEvent(any());                                                     │ │
-│ │ }                                                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 📦 필요한 의존성                                                                                                        │ │
-│ │                                                                                                                         │ │
-│ │ Mockito 검증 메서드                                                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ - verify() - 메서드 호출 검증                                                                                           │ │
-│ │ - argThat() - 인자 조건 검증                                                                                            │ │
-│ │ - never() - 호출되지 않음 검증                                                                                          │ │
-│ │ - times(1) - 정확히 1번 호출 검증                                                                                       │ │
-│ │                                                                                                                         │ │
-│ │ AssertJ 검증 메서드                                                                                                     │ │
-│ │                                                                                                                         │ │
-│ │ - assertThat().isEqualTo() - 값 일치 검증                                                                               │ │
-│ │ - assertThatThrownBy() - 예외 발생 검증                                                                                 │ │
-│ │ - hasFieldOrPropertyWithValue() - 필드 값 검증                                                                          │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ ✅ 테스트 실행 순서                                                                                                      │ │
-│ │                                                                                                                         │ │
-│ │ 1. 공개 계정 팔로우 성공 (기본 Happy Path)                                                                              │ │
-│ │ 2. 비공개 계정 팔로우 요청 성공 (분기 처리)                                                                             │ │
-│ │ 3. 자기 자신 팔로우 실패 (비즈니스 규칙 검증)                                                                           │ │
-│ │ 4. 존재하지 않는 사용자 팔로우 실패 (데이터 검증)                                                                       │ │
-│ │ 5. 비활성 사용자 팔로우 실패 (상태 검증)                                                                                │ │
-│ │ 6. 알림 이벤트 발행 검증 (부수 효과 검증)                                                                               │ │
-│ │                                                                                                                         │ │
-│ │ ---                                                                                                                     │ │
-│ │ 🎯 목표                                                                                                                 │ │
-│ │                                                                                                                         │ │
-│ │ - 테스트 개수: 6개                                                                                                      │ │
-│ │ - 커버리지 목표: followUser() 메서드 90% 이상                                                                           │ │
-│ │ - 검증 항목:                                                                                                            │ │
-│ │   - ✅ 정상 흐름 (공개/비공개 분기)                                                                                      │ │
-│ │   - ✅ 예외 처리 (3가지 케이스)                                                                                          │ │
-│ │   - ✅ 부수 효과 (알림 이벤트 발행)                                                                                      │ │
-│ │   - ✅ Port 메서드 호출 (createFollow)                                                                                   │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
-```
-</details>
-
 4. 요구하는 테스트 시나리오 및 테스트 코드 스타일에 맞춰 테스트 코드 자동 작성
-
-### 중요한 점
-Threadly 전체 테스트 코드 중 특히 **`app-api` 모듈의 API 통합 테스트 코드는 대부분 직접 작성한 코드다.**
-
-AI가 작성한 테스트를 정확히 검토하려면 **우선 내가 테스트 코드에 능숙해야 했다.**
-
-초기에 직접 테스트 코드를 작성하며
-- 테스트 스타일
-- 검증 패턴
-- 예외 처리 기준
-- 시나리오 구성 방식
- 
-등을 명확히 구조화했기 때문에 AI가 동일한 패턴으로 테스트를 생성할 수 있었다.
 
 <br>
 
-테스트는 코드보다 **신뢰성이 중요하다.**
+### 중요한 점
+AI가 작성한 테스트 코드 그 자체로는 완벽할 수 없다.
 
-결국 "테스트가 제대로된 시나리오를 검증하는가"는 결국 사람의 판단해야했다.
+내가 요구한 시나리오를 제대로 반영했는지, 어디서 오류가 나고 있는지, 의도한 흐름대로 동작하는지 확인하려면
 
-이러한 기반이 잡힌 후에는 내 테스트 스타일에 맞춰 자동 작성하게 시킬 수 있었고,
+**우선 내가 테스트 코드에 능숙해야 했다.**
 
-특히 `core-service` 모듈의 상당수 테스트는 `Claude`가 작성, 나는 최종 검토하는 구조가 되어 생산성이 크게 향상되었다.
+테스트는 코드보다 신뢰성이 우선이기 때문에
 
-또한 `core-service` 모듈은 도메인 서비스가 위치해있어 핵심 로직이 많기 때문에,
+"이 테스트가 진짜로 올바른 시나리오를 검증하고 있는가?"는 
 
-`Jacoco` 커버리지가 눈에 띄게 상승했다.
+**결국 사람이 판단하는 영역이었다.**
 
 > - [테스트 구조 및 전략](테스트-구조-및-전략)
 > - [Jacoco를 이용한 테스트 커버리지 측정](Jacoco-커버리지-측정)
