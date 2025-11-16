@@ -57,7 +57,7 @@ threadly-adapters/
 ├── adapter-kafka/       <추가됨>     
 ```
 
-`Kafka`를 도입할 댸 필요한 변경은 다음과 같다.
+`Kafka`를 도입할 때 필요한 변경은 다음과 같다.
 
 1. `core-port.out`에  `Kafka` 관련 `Port` 구현체 정의
 2. `adapter-kafka` 모듈 추가 후 구현
