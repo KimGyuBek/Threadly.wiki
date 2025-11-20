@@ -4,7 +4,7 @@
 
 ## 전체 흐름
 
-![ci/cd](images/cd_cd.png)
+![ci/cd](images/ci_cd.png)
 
 ---
 
