@@ -14,7 +14,7 @@
 
 ## 전체 시스템 구성도
 
-![msa_architecture](images/msa_architecture.png)
+![msa_architecture](images/msa.png)
 
 ---
 
