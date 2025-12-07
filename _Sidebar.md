@@ -13,7 +13,9 @@
 - [무중단 배포](무중단-배포)
 - [Systemd 서비스 설정](Systemd-서비스-설정)
 - [운영 환경 모니터링](운영-환경-모니터링)
-- [Batch]()
+- [Kafka 장애 재시도 전략](Kafka-장애-재시도-전략)
+- [Kafka Producer 재시도 정책 (Resilience4j)](Kafka-Producer-재시도-정책)
+- [Kafka Consumer 재시도 정책 (Spring Cloud Stream)](Kafka-Consumer-재시도-정책)
 
 ## [데이터 설계](데이터-설계)
 
@@ -56,10 +58,6 @@
 - [Jacoco를 이용한 테스트 커버리지 측정](Jacoco-커버리지-측정)
 - [Fixture 기반 테스트 데이터 전략](Fixture-기반-테스트-데이터-전략)
 - [테스트 케이스 목록](테스트-목록)
-
-## [프론트엔드](프론트엔드)
-
-- [AI 활용 프론트엔드 구현](AI-활용-프론트엔드-구현)
 
 ## [트러블 슈팅](트러블-슈팅)
 

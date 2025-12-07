@@ -159,3 +159,6 @@ Nginx를 게이트웨이로 두어 외부 요청을 서비스별로 분산 처�
 
 ---
 ## 관련 문서
+- [Kafka 장애 재시도 전략](Kafka-장애-재시도-전략)
+- [Kafka Producer 재시도 정책 (Resilience4j)](Kafka-Producer-재시도-정책)
+- [Kafka Consumer 재시도 정책 (Spring Cloud Stream)](Kafka-Consumer-재시도-정책)
