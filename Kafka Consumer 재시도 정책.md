@@ -219,7 +219,7 @@ ERROR KafkaConsumerLogUtils - 최종 실패: topic=mail, partition=1, offset=0, 
 ```
 
 ### 모니터링
-![grafana_consumer](images/grafana_consumer.png)
+[![grafana_consumer]](images/grafana_consumer.png)
 
 ---
 
