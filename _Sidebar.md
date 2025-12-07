@@ -10,12 +10,12 @@
 ## [인프라 및 운영](인프라-및-운영)
 
 - [운영 서버 구성](운영-서버-구성)
-- [무중단 배포](무중단-배포)
-- [Systemd 서비스 설정](Systemd-서비스-설정)
-- [운영 환경 모니터링](운영-환경-모니터링)
 - [Kafka 장애 재시도 전략](Kafka-장애-재시도-전략)
 - [Kafka Producer 재시도 정책 (Resilience4j)](Kafka-Producer-재시도-정책)
 - [Kafka Consumer 재시도 정책 (Spring Cloud Stream)](Kafka-Consumer-재시도-정책)
+- [무중단 배포](무중단-배포)
+- [Systemd 서비스 설정](Systemd-서비스-설정)
+- [운영 환경 모니터링](운영-환경-모니터링)
 
 ## [데이터 설계](데이터-설계)
 
