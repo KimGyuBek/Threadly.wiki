@@ -9,14 +9,9 @@ Threadly를 만들면서 경험한
 
 ---
 
-## Github Repository
-
-### Backend
-**threadly-service**
+### 메인 서비스(`threadly-service`)
 - https://github.com/KimGyuBek/threadly-service
 
-**notification-service**
+### 알림 서비스(`notification-service`)
 - https://github.com/KimGyuBek/notification-service
 
-### Frontend
-- https://github.com/KimGyuBek/threadly-frontend
