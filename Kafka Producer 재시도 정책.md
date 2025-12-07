@@ -1,6 +1,6 @@
 ## 개요
 
-Threadly 메인 서비스는 사용자 활동에 대한 알림 처리를 별도 알림 서비스로 위임하기 위해 `Kafka` 이벤트를 발행(Producer)한다.
+Threadly 메인 서비스는 사용자 활동에 대한 알림 처리를 별도 알림 서비스로 위임하기 위해 `Kafka` 이벤트를 발행(`Producer`)한다.
 
 이 과정에서 발행이 실패하는 경우를 대비해 `Resilience4j`를 이용한 재시도 정책을 적용해, 일정 횟수까지 자동으로 재전송하도록 구성했다.
 
@@ -33,7 +33,7 @@ Threadly 메인 서비스는 사용자 활동에 대한 알림 처리를 별도 
 
 ## 재시도 예외 범위
 
-프로듀서 재시도는 모든 예외를 무조건 반복 시도하는 것이 아니라, **재시도 대상 예외와 무시할 예외를 명시적으로 구분**한다.
+`Producer` 재시도는 모든 예외를 무조건 반복 시도하는 것이 아니라, **재시도 대상 예외와 무시할 예외를 명시적으로 구분**한다.
 
 - `retry-exceptions`
     - 시간 경과로 회복될 수 있는 일시적 예외를 등록한다.
@@ -72,7 +72,7 @@ public class NotificationProducer {
 
 ## 설정 (application.yml)
 
-프로듀서 재시도 정책은 `application.yml`의 `resilience4j.retry` 설정으로 관리한다.
+`Producer` 재시도 정책은 `application.yml`의 `resilience4j.retry` 설정으로 관리한다.
 
 ```yaml
 resilience4j:
@@ -106,7 +106,7 @@ resilience4j:
 
 ## 모니터링
 
-프로듀서 재시도 결과는 모두 `Micrometer` 메트릭으로 수집해, `Prometheus` · `Grafana`에서 확인할 수 있도록 했다.  
+`Producer` 재시도 결과는 모두 `Micrometer` 메트릭으로 수집해, `Prometheus` · `Grafana`에서 확인할 수 있도록 했다.  
 Grafana 대시보드에서는 다음 세 가지 지표를 각 토픽(메일, 알림)별로 중심으로 모니터링한다.
 
 - **Kafka 알림 발행 성공 수**
