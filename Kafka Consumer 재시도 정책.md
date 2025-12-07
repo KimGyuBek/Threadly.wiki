@@ -1,4 +1,3 @@
-
 ## 개요
 
 알림 서비스(`notification-service`)는 `Spring Cloud Stream`을 이용해 `Kafka` 메시지를 소비하고,  
@@ -21,6 +20,7 @@
 6. 컨슈머 함수에서 예외가 던져지면 → 처리 실패로 인식
 
 **수신 재시도**는 이 흐름 중에서
+
 - “메시지가 브로커까지는 도달했고, 컨슈머가 이미 가져온 상태에서”
 - 컨슈머 내부 처리(도메인 유스케이스 호출 등)가 실패하는 경우에 대해
 - 동일 메시지에 대한 처리를 다시 시도하는 것을 의미한다.
@@ -73,6 +73,7 @@ spring:
 <br>
 
 ### 1. 재시도 옵션
+
 - `max-attempts: 3`
     - 최대 3번까지 시도
 - `back-off-initial-interval: 1000`
@@ -85,7 +86,6 @@ spring:
 - `concurrency: 3`
     - 동일 바인딩에 대해 최대 3개의 쓰레드가 병렬로 메시지를 처리한다.
 
-
 ### 2. 에러 핸들러 등록
 
 - `error-handler-definition: notificationErrorHandler`
@@ -95,11 +95,14 @@ spring:
 ---
 
 ## 재시도 범위
+
 `Consumer` 함수 내부에서 **동기적으로 수행되는 모든 로직**이 재시도 범위 대상이다.
 
-`Spring Cloud Stream`은 해당 바인딩에 연결된 컨슈머 함수 호출 전체를 하나의 처리 단위로 보고, 그 안에서 **외부로 던져지는 예외를 기준으로 재시도 여부를 결정**한다.
+`Spring Cloud Stream`은 해당 바인딩에 연결된 컨슈머 함수 호출 전체를 하나의 처리 단위로 보고, 그 안에서 **외부로 던져지는 예외를 기준으로 재시도 여부를 결정
+**한다.
 
-`Resilience4j`와 마찬가지로 `Spring Cloud Stream`이 **재시도를 인지하려면, `Consumer` 함수 내부에서 예외를 캐치한뒤 삼키지 않고 다시 던져야한다.**
+`Resilience4j`와 마찬가지로 `Spring Cloud Stream`이 **재시도를 인지하려면, `Consumer` 함수 내부에서 예외를 캐치한뒤 삼키지 않고 다시
+던져야한다.**
 
 <br>
 
@@ -150,6 +153,7 @@ spring:
 - `Spring Cloud Stream`의 재시도는 별도로 **메트릭을 직접 카운트해야 한다.**
 
 알림 서비스에서는 `Micrometer`의 `Counter`를 이용해 다음 항목들을 메트릭으로 관리한다.
+
 - 재시도 중인 처리 건수
 - 정상 처리된 메시지 수
 - 모든 재시도 이후에도 실패한 최종 실패 수
@@ -158,7 +162,7 @@ spring:
 
 ```java
 public class MailConsumer {
-  
+
   private final Counter retryAttemptCounter;
   private final Counter consumeSuccessCounter;
 
@@ -180,8 +184,13 @@ public class MailConsumer {
 컨슈머 함수 내부에서는 재시도가 활성화 된 경우, `DELIVERY_ATTEMPT` 헤더를 통해 재시도 여부를 판별한다.
 
 ```java
-AtomicInteger attempt = message.getHeaders().get(IntegrationMessageHeaderAccessor.DELIVERY_ATTEMPT, AtomicInteger.class);
-if(attempt != null && attempt.get() > 1){ retryAttemptCounter.increment(); }
+AtomicInteger attempt = message.getHeaders()
+    .get(IntegrationMessageHeaderAccessor.DELIVERY_ATTEMPT, AtomicInteger.class);
+if(attempt !=null&&attempt.
+
+get() >1){retryAttemptCounter.
+
+increment(); }
 ```
 
 이를 통해 “재시도 중인 처리”를 별도로 카운트하고, 얼마나 많은 메시지가 재시도 구간에 머무는지 `Grafana`에서 확인할 수 있다.
@@ -200,15 +209,18 @@ Counter finalFailureCounter = Counter.builder("notification_consumer_final_failu
 ```
 
 에러 핸들러에서는
+
 1. `finalFailureCounter.increment()`로 메트릭 증가
 2. `KafkaConsumerLogUtils.logFinalFailure(errorMessage)` 등을 통해 최종 실패 예외 정보를 로그로 남긴다.
 
 ---
 
 ## 동작 검증
+
 **예외를 임의로 발생시키는 테스트를 실행하고, `k6`를 활용해 부하를 줘서 재시도/최종 실패/에러 핸들러 메트릭이 기대대로 증가하는지 검증했다.**
 
 ### 로그
+
 ```text
 WARN KafkaConsumerLogUtils - [Mail] 처리 실패(재시도 예정): eventId=V_Y_6PwUTWCMmwUB
 WARN KafkaConsumerLogUtils - [Mail] 재시도 처리 중(2): eventId=V_Y_6PwUTWCMmwUB
@@ -219,11 +231,15 @@ ERROR KafkaConsumerLogUtils - 최종 실패: topic=mail, partition=1, offset=0, 
 ```
 
 ### 모니터링
-[![grafana_consumer]](images/grafana_consumer.png)
+
+<a href="images/grafana_consumer.png" target="_blank">
+<img src="images/grafana_consumer.png" width="1000" />
+</a>
 
 ---
 
 ## 관련 문서
+
 - [MSA](MSA)
 - [Kafka 장애 재시도 전략](Kafka-장애-재시도-전략)
 - [Resilience4j를 이용한 Kafka Producer 재시도 정책 구축](Kafka-Producer-재시도-정책)

@@ -131,7 +131,10 @@ ERROR c.t.a.k.config.KafkaProducerLogger - Kafka 메시지 발행 실패: topic=
 ```
 
 ### 모니터링
-[![grafana_producer]](images/grafana_producer.png)
+
+<a href="images/grafana_producer.png" target="_blank">
+<img src="images/grafana_producer.png" width="1000" />
+</a>
 
 ---
 
